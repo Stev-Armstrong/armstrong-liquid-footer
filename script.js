@@ -3,11 +3,28 @@ const glass = document.querySelector('.glass');
 const theme = document.querySelector('.theme');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
-theme.addEventListener('click', () => {
+let changingTheme = false;
+
+function applyTheme() {
   const evening = root.classList.toggle('evening');
   theme.setAttribute('aria-pressed', String(evening));
   theme.querySelector('.theme-icon').textContent = evening ? '☀' : '☾';
   theme.lastChild.nodeValue = evening ? ' Daylight' : ' Evening';
+}
+
+theme.addEventListener('click', async () => {
+  if (changingTheme) return;
+  if (!document.startViewTransition || motion.matches) {
+    applyTheme();
+    return;
+  }
+
+  changingTheme = true;
+  try {
+    await document.startViewTransition(applyTheme).finished;
+  } finally {
+    changingTheme = false;
+  }
 });
 
 glass.addEventListener('pointermove', (event) => {
