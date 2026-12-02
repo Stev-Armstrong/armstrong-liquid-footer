@@ -71,3 +71,105 @@ dialog::backdrop { background: #140e24a0; backdrop-filter: blur(5px); }
   .glass { animation: rise 650ms cubic-bezier(.2,.75,.3,1) both; }
   @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
 }
+
+/* Warm studio lighting behind the single glass pane. */
+:root {
+  --wall: #806650;
+  --floor: #ae8c70;
+  --light: #dfb58a;
+  --ink: #21180f;
+  --dim: #453527;
+  --glass: #e3c9b078;
+  --nav: #f6e9d494;
+  --line: #fff2dca8;
+  --tint: #fff3da;
+  --button: #2c221e;
+}
+:root.evening {
+  --wall: #21191c;
+  --floor: #52392e;
+  --light: #ae7143;
+  --glass: #1e1920a8;
+  --nav: #1c1722ad;
+  --line: #faf0ff60;
+  --tint: #f1c29b;
+}
+.stage {
+  align-items: center;
+  padding: clamp(12px, 2.8vw, 40px);
+}
+.scenery {
+  background:
+    linear-gradient(90deg, #21160f66, transparent 18% 82%, #24191355),
+    repeating-linear-gradient(90deg, transparent 0 13.9%, #31201555 14% 14.2%),
+    linear-gradient(180deg, var(--light), var(--wall) 73%, var(--floor) 73%);
+}
+.arch {
+  top: 0;
+  left: 23%;
+  width: 54%;
+  height: 61%;
+  border-radius: 0;
+  border: 11px solid #493324;
+  background: repeating-linear-gradient(0deg, #553725 0 5%, var(--light) 6%, var(--wall) 8% 32%);
+  box-shadow: inset 0 0 58px #2b1d17, 0 15px 38px #23170f75;
+}
+.sphere {
+  right: 10%;
+  top: 17%;
+  width: clamp(100px, 18vw, 260px);
+  box-shadow: 20px 20px 42px #27112665;
+}
+.plinth {
+  bottom: 9%;
+  right: 11%;
+  width: 78%;
+  height: 21%;
+  border-radius: 50% / 21%;
+  background: linear-gradient(180deg, var(--tint), var(--light) 27%, var(--wall) 29%, var(--floor));
+  box-shadow: 0 22px 32px #26191369;
+}
+.glass {
+  padding: clamp(16px, 3vw, 38px) clamp(15px, 3vw, 38px) 0;
+  border-radius: clamp(16px, 2.5vw, 32px);
+  backdrop-filter: blur(16px) saturate(1.25);
+  box-shadow: inset 0 2px 8px #fff8, inset 0 -2px 9px #fff5, 0 24px 65px #27162760;
+}
+.wash {
+  opacity: 1;
+  background:
+    radial-gradient(ellipse at var(--x) var(--y), #fff9, transparent 42%),
+    linear-gradient(117deg, #fff6, transparent 29%, #291b3955 49%, transparent 70%, #fff6);
+}
+.evening .wash { opacity: .48; }
+.layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: clamp(18px, 4vw, 54px); }
+h1 { font-size: clamp(28px, 4vw, 54px); }
+nav { padding: clamp(14px, 2.4vw, 26px); border-radius: 18px; }
+nav a, nav button { min-height: 31px; }
+.utility { margin-top: clamp(16px, 3vw, 36px); }
+.wordmark {
+  justify-content: center;
+  gap: .21em;
+  font-size: clamp(27px, 9.2vw, 126px);
+  margin: .2em 0 -.035em;
+  background-image:
+    repeating-linear-gradient(106deg, transparent 0 6%, #fff6 8%, transparent 10% 15%, #24182768 17%, transparent 19%),
+    linear-gradient(174deg, #fff3dd 4%, var(--wall) 25%, #fff9e7 40%, var(--light) 51%, #35251d 53%, var(--floor) 67%, var(--tint) 86%);
+  filter: drop-shadow(0 -1px 0 #fff9) drop-shadow(0 4px 3px #2c1d1766);
+}
+.wordmark span { font-size: .71em; }
+@media (max-width: 720px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  nav a, nav button { min-height: 44px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: liquid-sweep 770ms cubic-bezier(.35, .05, .2, 1) both;
+  }
+  @keyframes liquid-sweep {
+    from { clip-path: ellipse(0% 5% at 100% 66%); }
+    to { clip-path: ellipse(160% 155% at 100% 66%); }
+  }
+}
