@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171221">
+  <title>Armstrong Concept — Liquid Glass Footer</title>
+  <link rel="stylesheet" href="logo.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main class="stage">
+    <div class="scenery" aria-hidden="true">
+      <i class="arch"></i><i class="sphere"></i><i class="plinth"></i>
+    </div>
+    <footer class="glass">
+      <div class="wash" aria-hidden="true"></div>
+      <div class="layout">
+        <section aria-labelledby="headline">
+          <p class="brand"><span class="mark"></span>Armstrong Concept</p>
+          <h1 id="headline">Good design.<br>Worth sharing.</h1>
+          <form>
+            <label class="visually-hidden" for="email">Demo email address</label>
+            <div class="signup">
+              <input type="email" id="email" placeholder="you@example.com" autocomplete="off" required>
+              <button type="submit">Subscribe <span aria-hidden="true">↗</span></button>
+            </div>
+            <p class="note" role="status">Demo form. Use a sample email.</p>
+          </form>
+        </section>
+        <nav aria-label="Armstrong Concept links">
+          <section><h2>Studio</h2><button data-topic="About">About</button><button data-topic="Process">Process</button></section>
+          <section><h2>Services</h2><button data-topic="Web design">Web design</button><button data-topic="Brand identity">Brand identity</button><button data-topic="Motion and video">Motion and video</button></section>
+          <section><h2>Explore</h2><a href="https://github.com/Stev-Armstrong">GitHub ↗</a><a href="https://www.instagram.com/stephen_armstrong/">Instagram ↗</a></section>
+        </nav>
+      </div>
+      <div class="utility">
+        <small>© Armstrong Concept</small>
+        <button class="theme" type="button" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span> Evening</button>
+      </div>
+      <p class="wordmark" aria-hidden="true">Armstrong<span>Concept</span></p>
+    </footer>
+  </main>
+  <dialog aria-labelledby="detail-title">
+    <h2 id="detail-title"></h2>
+    <p class="detail-copy"></p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+</body>
+</html>
